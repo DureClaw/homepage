@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>webclaw install guide | DureClaw</title>
+<meta name="description" content="Install the webclaw Chrome extension, connect it to your DureClaw server (bus) and run a first task. Includes what to do when the side panel says Setup needed."/>
+<link rel="canonical" href="https://dureclaw.baryon.ai/en/webclaw-install/"/>
+<link rel="alternate" hreflang="ko" href="https://dureclaw.baryon.ai/webclaw-install/"/>
+<link rel="alternate" hreflang="en" href="https://dureclaw.baryon.ai/en/webclaw-install/"/>
+<link rel="alternate" hreflang="x-default" href="https://dureclaw.baryon.ai/webclaw-install/"/>
+<meta name="robots" content="index, follow"/>
+<meta name="theme-color" content="#e4572e"/>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="/assets/site.css"/>
+<link rel="stylesheet" href="/assets/design.css"/>
+<style>
+  .guide { max-width: 820px; margin: 0 auto; padding: 0 var(--gutter) clamp(48px, 7vw, 96px); }
+  .guide h2 { margin: 44px 0 12px; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+  .guide h3 { margin: 28px 0 8px; font-size: 18px; letter-spacing: -.01em; scroll-margin-top: 80px; }
+  .guide h4 { margin: 20px 0 6px; font-size: 16px; }
+  .guide p, .guide li { color: var(--ink-2); font-size: 16px; line-height: 1.8; }
+  .guide ul, .guide ol { padding-left: 1.3em; display: grid; gap: 4px; }
+  .guide code { font-size: .9em; background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+  .guide pre { background: #17160f; color: #f4f1ea; padding: 14px 16px; border-radius: var(--radius-sm); overflow-x: auto; font-size: 13.5px; line-height: 1.6; white-space: pre; word-break: normal; }
+  .guide pre code { background: none; padding: 0; color: inherit; }
+  .guide .tbl { overflow-x: auto; margin: 12px 0; }
+  .guide table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .guide th { text-align: left; font-size: 14px; letter-spacing: 0; color: var(--ink-3); padding: 8px 12px; border-bottom: 1px solid var(--line-2); }
+  .guide td { padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); line-height: 1.65; }
+  .guide .note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 12px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 14px 0; }
+  .guide .note p { margin: 0; font-size: 15px; }
+  .guide figure { margin: 18px 0; text-align: center; }
+  .guide figure img { width: 100%; max-width: 360px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); }
+  .guide figcaption { font-size: 14px; color: var(--ink-3); margin-top: 6px; }
+  .guide .toc { background: var(--paper-2); border-radius: var(--radius-sm); padding: 14px 20px; }
+  .guide .toc ol { margin: 0; }
+  .guide .meta { color: var(--ink-3); font-size: 14.5px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/en/" class="nav-logo">Dure<span>Claw</span></a>
+      <div class="nav-links">
+        <a href="/en/start/">Get Started</a>
+        <a href="/en/webclaw-web-automation/">webclaw + MCP</a>
+        <a href="/en/use-cases/">Use Cases</a>
+        <a href="/en/how/">How It Works</a>
+        <a href="/en/developers/">Developers</a>
+        <a href="/en/pricing/">Enterprise</a>
+      </div>
+      <a href="https://github.com/dureclaw/dureclaw" class="nav-gh" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <a href="/en/webclaw-web-automation/" class="crumb">← webclaw + MCP</a>
+    <h1>webclaw install guide</h1>
+    <p>webclaw lets AI agents use the Chrome you are already logged into. An MCP-compatible agent can ask it to read a page, click, type, fill a form, download a file or take a screenshot.</p>
+    <p>webclaw is the browser's hands; the agent is the brain. It only receives work through a <b>DureClaw server (the bus)</b> on the same computer or your private network.</p>
+    <p class="meta">As of 2026-12-19 · <a href="/webclaw-install/">한국어 (full guide)</a></p>
+  </div>
+</header>
+
+<main class="guide">
+  <h2 id="install">1. Install</h2>
+  <ol>
+    <li>Check Chrome is version <b>116 or later</b> (<code>chrome://version</code>).</li>
+    <li>Install the DureClaw Server on the same computer: <a href="/en/mac/">Mac app</a>, or in a terminal (Mac/Linux) <code>bash &lt;(curl -fsSL https://dureclaw.baryon.ai/server)</code>. Other platforms: <a href="/en/start/">setup guide</a>.</li>
+    <li>Add <a href="https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak" target="_blank" rel="noopener">webclaw — DureClaw browser node</a> from the Chrome Web Store.</li>
+    <li>Pin it from the puzzle-piece menu, then click the webclaw icon to open the side panel.</li>
+  </ol>
+
+  <h2 id="connect">2. Connect to the bus</h2>
+  <p>Start the server first. With DureClaw <b>0.5.8 or later</b> on the same computer, webclaw picks up its settings from <code>http://127.0.0.1:4000</code> by itself within a few seconds (retrying every 30 seconds). When connected, the top right of the side panel reads <code>버스 연결 · webclaw@…</code> ("connected to the bus").</p>
+
+  <h3 id="setup-needed">If it says "Setup needed"</h3>
+  <p>The bus address, Secret or Work Key is missing.</p>
+  <ul>
+    <li><b>webclaw 0.11.8 and later</b> (in Chrome Web Store review): the side panel shows <b>[Connection settings]</b>, <b>[Install guide]</b> and <b>[Try again]</b> buttons, plus a ⚙ button at the top right. Press [Try again] after starting the server, or [Connection settings] to enter the values yourself.</li>
+    <li><b>webclaw 0.11.7 and earlier</b> (current store version): there are no buttons. The panel says <code>설정 없음 — …</code>. Open the connection settings by pasting this into the address bar:
+<pre><code>chrome-extension://ggeofmlklimhenfpclbcffhplehcgkak/popup.html</code></pre></li>
+  </ul>
+  <p>In the connection settings, fill in three fields from the computer running the server, then press <b>Connect to fleet</b>:</p>
+  <div class="tbl"><table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td><b>Bus (host:port)</b></td><td><code>127.0.0.1:4000</code>, or <code>&lt;server private-network address&gt;:4000</code>. Host and port only, no <code>ws://</code> or <code>http://</code>.</td></tr>
+    <tr><td><b>Token (OAH_SECRET)</b></td><td>The server secret. For a terminal install it is in the server data folder's <code>server.secret</code> file (default <code>~/.oah-server/data/server.secret</code>). Never paste it into chats or screenshots.</td></tr>
+    <tr><td><b>Work Key</b></td><td>Starts with <code>WK-</code>. On the server: <code>curl -s -H "Authorization: Bearer &lt;SECRET&gt;" http://127.0.0.1:4000/api/work-keys/latest</code></td></tr>
+  </table></div>
+  <p>Leave Agent name, Brain URL and Brain token empty to start. A server on another computer must be on the same private network (Tailscale etc.) or LAN; automatic setup only works on the same computer.</p>
+
+  <h2 id="first-task">3. First task</h2>
+  <p>Open any page, then ask your agent, for example: "Use webclaw to read the title of the page I have open." Or type in the side panel chat (💬 This tab); a master agent such as Claude Code with the DureClaw plugin replies there.</p>
+
+  <h2 id="safety">4. Safety</h2>
+  <ul>
+    <li>Steps that are hard to undo, such as payments, orders, sending messages and logins, are not meant to be done on the agent's own. The agent stops and asks you, and hands the tab to you for logins and CAPTCHAs.</li>
+    <li>In the connection settings under <b>🛡️ Policy</b> you can turn on approval mode (ask before the first action on each site), always ask before pay/delete/transfer-looking buttons, and block sites. Only you can change these; agents can only read them.</li>
+    <li>Approvals are answered in the side panel, never inside the web page. Typed values such as passwords are logged only by length.</li>
+  </ul>
+
+  <h2>More</h2>
+  <ul>
+    <li><a href="/en/webclaw-web-automation/">webclaw + MCP</a> · <a href="/en/start/">Setup for every platform</a> · <a href="/en/webclaw-privacy/">Privacy policy</a></li>
+    <li>Support: <a href="mailto:hello@baryon.ai">hello@baryon.ai</a></li>
+  </ul>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <div class="footer-company-info">
+        <span><strong>Baryon Labs, Inc.</strong></span>
+        <span class="sep">·</span>
+        <span>Seoul, Korea</span>
+        <span class="sep">·</span>
+        <span>Inquiries: <a href="mailto:hello@baryon.ai">hello@baryon.ai</a></span>
+      </div>
+      <div class="footer-copy">© 2026 Baryon Labs. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
