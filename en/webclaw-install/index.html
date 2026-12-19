@@ -37,6 +37,20 @@
   .guide .toc { background: var(--paper-2); border-radius: var(--radius-sm); padding: 14px 20px; }
   .guide .toc ol { margin: 0; }
   .guide .meta { color: var(--ink-3); font-size: 14.5px; }
+
+  .oneshot { margin: 0 0 28px; border: 1px solid var(--line-2); border-radius: var(--radius); background: #fff; overflow: hidden; }
+  .oneshot .tabs { display: flex; border-bottom: 1px solid var(--line-2); background: var(--paper-2); }
+  .oneshot .tabs button { flex: 1; padding: 14px 10px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink-2); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; }
+  .oneshot .tabs button[aria-selected="true"] { color: var(--accent-ink); border-bottom-color: var(--accent); background: #fff; }
+  .oneshot .tabs small { display: block; font-weight: 500; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+  .oneshot .panel { padding: 18px 20px 20px; }
+  .oneshot .panel[hidden] { display: none; }
+  .oneshot .panel p, .oneshot .panel li { font-size: 15px; }
+  .oneshot .codebox { position: relative; margin: 10px 0 14px; }
+  .oneshot .codebox pre { margin: 0; padding-right: 76px; max-height: 340px; white-space: pre-wrap; word-break: break-word; }
+  .oneshot .copy { position: absolute; top: 8px; right: 8px; padding: 5px 12px; font: inherit; font-size: 13px; font-weight: 700; color: #17160f; background: #f4f1ea; border: 0; border-radius: 8px; cursor: pointer; }
+  .oneshot .copy.done { background: var(--accent); color: #fff; }
+  .oneshot .label { font-weight: 700; color: var(--ink); margin: 14px 0 0; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -68,15 +82,55 @@
 </header>
 
 <main class="guide">
+  <section class="oneshot" aria-label="Choose how to install">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" aria-controls="os-prompt">① One-shot prompt<small>paste into an AI agent</small></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="os-cli">② One-shot command<small>one terminal line</small></button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="os-gui">③ Step by step<small>with screenshots</small></button>
+    </div>
+    <div class="panel" id="os-prompt" role="tabpanel">
+      <p>Paste this into an AI agent that can use a terminal, such as Claude Code or Codex. The agent installs the server, checks it is running, opens the store page and checks the connection. <b>You press [Add to Chrome] and fill in the connection values yourself</b>: Chrome only lets a person install extensions from the store.</p>
+      <div class="codebox"><pre><code>Help me install the DureClaw server and webclaw (Chrome extension) on this computer and connect them. Follow these steps, and never print the server secret (contents of server.secret) on screen or in chat.
+
+1. Run `curl -s -m 3 http://127.0.0.1:4000/api/health`. If it starts with {&quot;ok&quot;:true the server is already running: skip to step 3.
+2. Otherwise install it and start it in the background: `DAEMON=1 bash &lt;(curl -fsSL https://dureclaw.baryon.ai/server) --no-vpn` (installs to ~/.oah-server; Apple Silicon Mac and Linux only). Then check health again and tell me the version.
+3. Open the webclaw page on the Chrome Web Store (open on macOS, xdg-open on Linux): https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install
+4. Tell me to press [Add to Chrome] → [Add extension], pin webclaw from the puzzle-piece menu and click its icon to open the side panel. You cannot press the install button for me, so wait until I say I am done.
+5. Check the connection: `curl -s -H &quot;Authorization: Bearer $(cat ~/.oah-server/data/server.secret)&quot; http://127.0.0.1:4000/api/presence`. If a name starting with &quot;webclaw@&quot; is there, go to step 6.
+   If not, prepare the connection values:
+   - Bus: 127.0.0.1:4000
+   - Work Key: work_key from GET http://127.0.0.1:4000/api/work-keys/latest with the same auth header. If it returns 404, create one with POST http://127.0.0.1:4000/api/work-keys (body {}).
+   - Token: the contents of ~/.oah-server/data/server.secret. Do not print it. On macOS copy it with `pbcopy &lt; ~/.oah-server/data/server.secret`; on Linux just tell me the file path. If the file does not exist, ask me how I started the server.
+   Then tell me to open the connection settings: in webclaw 0.11.8+ the [Connection settings] button in the side panel; in 0.11.7 and earlier paste chrome-extension://ggeofmlklimhenfpclbcffhplehcgkak/popup.html into the address bar. Fill in Bus, Token and Work Key and press [Connect to fleet]. When I say I am done, check presence again.
+6. Tell me the webclaw node name shown in presence and the server version, then stop.</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
+    </div>
+    <div class="panel" id="os-cli" role="tabpanel" hidden>
+      <p class="label">1) Install and start the server, then open the store page (Apple Silicon Mac · Linux)</p>
+      <div class="codebox"><pre><code>DAEMON=1 bash &lt;(curl -fsSL https://dureclaw.baryon.ai/server) --no-vpn &amp;&amp; U=&quot;https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install&quot;; (open &quot;$U&quot; 2&gt;/dev/null || xdg-open &quot;$U&quot; 2&gt;/dev/null || echo &quot;Open in Chrome: $U&quot;)</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
+      <p>Downloads the DureClaw server to <code>~/.oah-server</code>, starts it <b>in the background</b> (port 4000, private-network setup skipped) and opens the webclaw page on the Chrome Web Store. After a reboot, run it again to start the server. Skip this line if your server is already running.</p>
+      <p><b>You must press [Add to Chrome] yourself.</b> Then pin webclaw from the puzzle-piece menu and click its icon to open the side panel.</p>
+      <p class="label">2) Get the connection values</p>
+      <div class="codebox"><pre><code>S=~/.oah-server/data/server.secret; A=&quot;Authorization: Bearer $(cat $S)&quot;; W=$(curl -sf -H &quot;$A&quot; http://127.0.0.1:4000/api/work-keys/latest || curl -s -X POST -H &quot;$A&quot; -H &#x27;content-type: application/json&#x27; -d &#x27;{}&#x27; http://127.0.0.1:4000/api/work-keys); echo &quot;Bus: 127.0.0.1:4000&quot;; echo &quot;Work Key: $(echo &quot;$W&quot; | sed -E &#x27;s/.*&quot;work_key&quot;:&quot;([^&quot;]+)&quot;.*/\1/&#x27;)&quot;; (pbcopy &lt; $S 2&gt;/dev/null &amp;&amp; echo &quot;Token: copied to clipboard&quot;) || echo &quot;Token: $S (file contents)&quot;</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
+      <p>Shows the Bus and Work Key (creating a Work Key if there is none) and copies the server secret (Token) to the Mac clipboard without printing it. Enter them in the <a href="#setup-needed">connection settings</a> and press <b>Connect to fleet</b>.</p>
+      <p class="label">3) Check the connection</p>
+      <div class="codebox"><pre><code>curl -s -H &quot;Authorization: Bearer $(cat ~/.oah-server/data/server.secret)&quot; http://127.0.0.1:4000/api/presence | grep -o &#x27;&quot;webclaw@[^&quot;]*&quot;&#x27; || echo &quot;no webclaw node yet&quot;</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
+      <p>A <code>"webclaw@…"</code> name means you are connected.</p>
+      <p>On <b>Windows</b>, use the <a href="/en/windows-server/">Windows server installer</a> instead, then follow the <a href="#install">steps below</a>.</p>
+    </div>
+    <div class="panel" id="os-gui" role="tabpanel" hidden>
+      <p>Follow the guide below from the top: <a href="#install">install</a>, <a href="#connect">connect</a> (and <a href="#setup-needed">Setup needed</a>), <a href="#first-task">first task</a>. Screenshots are in the <a href="/webclaw-install/#setup-needed">Korean guide</a>.</p>
+    </div>
+  </section>
   <h2 id="install">1. Install</h2>
   <ol>
     <li>Check Chrome is version <b>116 or later</b> (<code>chrome://version</code>).</li>
     <li>Install the DureClaw Server on the same computer: <a href="/en/mac/">Mac app</a>, or in a terminal (Mac/Linux) <code>bash &lt;(curl -fsSL https://dureclaw.baryon.ai/server)</code>. Other platforms: <a href="/en/start/">setup guide</a>.</li>
-    <li>Add <a href="https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak" target="_blank" rel="noopener">webclaw — DureClaw browser node</a> from the Chrome Web Store.</li>
+    <li>Add <a href="https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install" target="_blank" rel="noopener">webclaw — DureClaw browser node</a> from the Chrome Web Store.</li>
     <li>Pin it from the puzzle-piece menu, then click the webclaw icon to open the side panel.</li>
   </ol>
 
   <h2 id="connect">2. Connect to the bus</h2>
+  <div class="note"><p>As of 2026-12-19 the public server download is <b>0.5.7</b>, so automatic setup is not available yet: enter the values yourself as below (or use step 2 of the one-shot command).</p></div>
   <p>Start the server first. With DureClaw <b>0.5.8 or later</b> on the same computer, webclaw picks up its settings from <code>http://127.0.0.1:4000</code> by itself within a few seconds (retrying every 30 seconds). When connected, the top right of the side panel reads <code>버스 연결 · webclaw@…</code> ("connected to the bus").</p>
 
   <h3 id="setup-needed">If it says "Setup needed"</h3>
@@ -91,7 +145,7 @@
     <tr><th>Field</th><th>Value</th></tr>
     <tr><td><b>Bus (host:port)</b></td><td><code>127.0.0.1:4000</code>, or <code>&lt;server private-network address&gt;:4000</code>. Host and port only, no <code>ws://</code> or <code>http://</code>.</td></tr>
     <tr><td><b>Token (OAH_SECRET)</b></td><td>The server secret. For a terminal install it is in the server data folder's <code>server.secret</code> file (default <code>~/.oah-server/data/server.secret</code>). Never paste it into chats or screenshots.</td></tr>
-    <tr><td><b>Work Key</b></td><td>Starts with <code>WK-</code>. On the server: <code>curl -s -H "Authorization: Bearer &lt;SECRET&gt;" http://127.0.0.1:4000/api/work-keys/latest</code></td></tr>
+    <tr><td><b>Work Key</b></td><td>Starts with <code>WK-</code>. On the server: <code>curl -s -H "Authorization: Bearer &lt;SECRET&gt;" http://127.0.0.1:4000/api/work-keys/latest</code>. On a new server that says <code>no work keys yet</code>, create one with <code>curl -s -X POST -H "Authorization: Bearer &lt;SECRET&gt;" -H "content-type: application/json" -d '{}' http://127.0.0.1:4000/api/work-keys</code></td></tr>
   </table></div>
   <p>Leave Agent name, Brain URL and Brain token empty to start. A server on another computer must be on the same private network (Tailscale etc.) or LAN; automatic setup only works on the same computer.</p>
 
@@ -126,6 +180,18 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var box=document.querySelector('.oneshot'); if(!box) return;
+  var tabs=box.querySelectorAll('.tabs button');
+  function show(id){ tabs.forEach(function(t){ var on=t.getAttribute('aria-controls')===id; t.setAttribute('aria-selected',on); box.querySelector('#'+t.getAttribute('aria-controls')).hidden=!on; }); }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ show(t.getAttribute('aria-controls')); }); });
+  box.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click',function(){
+    var txt=b.parentNode.querySelector('pre').textContent;
+    navigator.clipboard.writeText(txt).then(function(){ var o=b.textContent; b.textContent=b.dataset.done; b.classList.add('done'); setTimeout(function(){ b.textContent=o; b.classList.remove('done'); },1800); });
+  }); });
+})();
+</script>
 <script src="/assets/site.js"></script>
 </body>
 </html>
