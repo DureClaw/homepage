@@ -224,7 +224,7 @@ sequenceDiagram
     <tr><th>항목</th><th>내용</th></tr>
     <tr><td>Chrome</td><td><b>116 이상</b> (주소창에 <code>chrome://version</code>을 넣어 확인)</td></tr>
     <tr><td>Google 계정</td><td>크롬 웹 스토어에서 확장을 받을 때만 필요</td></tr>
-    <tr><td>DureClaw 서버</td><td>같은 PC에 설치. 0.5.9 이상 + webclaw 다음 버전이면 연결 설정을 자동으로 받습니다(지금 내려받을 수 있는 공개판은 0.5.7이라 <a href="#setup-needed">4-2</a>처럼 값을 직접 넣습니다)</td></tr>
+    <tr><td>DureClaw 서버</td><td>같은 PC에 설치. 0.5.9 이상 + webclaw 다음 버전이면 연결 설정을 자동으로 받습니다(공개 서버는 0.5.9지만, POST로 요청하는 webclaw 0.11.9가 스토어에 나오기 전까지는 <a href="#setup-needed">4-2</a>처럼 값을 직접 넣습니다)</td></tr>
     <tr><td>에이전트(선택)</td><td>Claude Code 등 MCP 에이전트. 사이드 패널 채팅에 답해 줄 "마스터" 역할</td></tr>
   </table></div>
   <p>DureClaw 서버 받는 곳:</p>
@@ -269,7 +269,7 @@ sequenceDiagram
     <li>몇 초 안에 확장이 같은 PC의 서버에서 설정(Bus 주소·Secret·Work Key·노드 이름)을 한 번 받아 저장하고 연결합니다. 이 설정은 같은 PC의 확장 프로그램에만 내려 주며, 다른 PC나 웹페이지에는 내주지 않습니다.</li>
     <li>실패하면 30초 뒤에 다시 시도합니다. 0.11.8부터는 사이드 패널의 <b>[다시 시도]</b>로 바로 다시 할 수 있습니다.</li>
   </ol>
-  <div class="note"><p>2026-12-19 현재 홈페이지에서 내려받는 공개 서버는 <b>0.5.7</b>이라 자동 연결이 되지 않습니다. 또 webclaw 0.11.8까지는 설정을 GET으로 요청하는데, Chrome은 확장의 GET 요청에 출처(Origin)를 붙이지 않아 서버가 공식 확장인지 확인할 수 없으므로 0.5.8·0.5.9 서버 모두 거절합니다. 자동 연결은 <b>서버 0.5.9 이상 + POST로 요청하는 webclaw 다음 버전</b>부터 됩니다. 그 전까지는 4-2의 방법 B(또는 맨 위 ② 원 샷 명령어의 "연결 값 꺼내기")로 값을 넣으세요.</p></div>
+  <div class="note"><p>2026-12-20부터 홈페이지에서 내려받는 공개 서버는 <b>0.5.9</b>입니다. 다만 webclaw 0.11.8까지는 설정을 GET으로 요청하는데, Chrome은 확장의 GET 요청에 출처(Origin)를 붙이지 않아 서버가 공식 확장인지 확인할 수 없으므로 0.5.8·0.5.9 서버 모두 거절합니다. 자동 연결은 <b>서버 0.5.9 이상 + POST로 요청하는 webclaw 다음 버전</b>부터 됩니다. 그 전까지는 4-2의 방법 B(또는 맨 위 ② 원 샷 명령어의 "연결 값 꺼내기")로 값을 넣으세요.</p></div>
   <p>자동 연결은 공식 webclaw(ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>)에만 설정을 내줍니다. 개발용으로 압축 해제해 올린 확장은 ID가 달라 거절되므로, 서버를 켤 때 <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;확장 ID&gt;</code>(여러 개는 쉼표로)를 주면 그 ID도 허용됩니다(서버 0.5.9 이상).</p>
   <p>연결 확인은 <a href="#check">4-4</a>로. 서버가 다른 PC에 있거나 서버가 0.5.9보다 낮으면 자동 연결이 되지 않으니 4-2의 방법 B로 직접 넣습니다.</p>
 
