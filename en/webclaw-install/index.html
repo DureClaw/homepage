@@ -204,7 +204,8 @@ sequenceDiagram
 
   <h2 id="connect">2. Connect to the bus</h2>
   <div class="note"><p>As of 2026-12-19 the public server download is <b>0.5.7</b>, so automatic setup is not available yet: enter the values yourself as below (or use step 2 of the one-shot command).</p></div>
-  <p>Start the server first. With DureClaw <b>0.5.8 or later</b> on the same computer, webclaw picks up its settings from <code>http://127.0.0.1:4000</code> by itself within a few seconds (retrying every 30 seconds). When connected, the top right of the side panel reads <code>버스 연결 · webclaw@…</code> ("connected to the bus").</p>
+  <p>Start the server first. With DureClaw <b>0.5.9 or later</b> on the same computer (and the next webclaw, see below), webclaw picks up its settings from <code>http://127.0.0.1:4000</code> by itself within a few seconds (retrying every 30 seconds). When connected, the top right of the side panel reads <code>버스 연결 · webclaw@…</code> ("connected to the bus").</p>
+  <p>Note: webclaw 0.11.8 and earlier request the settings with GET, and Chrome does not attach an Origin to an extension's GET request, so the server cannot tell it is the official extension and refuses (on 0.5.8 and 0.5.9). Automatic setup works from <b>server 0.5.9 + the next webclaw that requests with POST</b>; until then fill in the values by hand. Only the official webclaw (ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>) gets the settings. For an unpacked development build, start the server with <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;extension ID&gt;</code> (comma-separated for several) to allow that ID too (server 0.5.9+).</p>
 
   <h3 id="setup-needed">If it says "Setup needed"</h3>
   <p>The bus address, Secret or Work Key is missing.</p>

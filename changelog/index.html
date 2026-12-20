@@ -137,6 +137,15 @@
       </div>
 
       <div class="cl-card">
+        <div class="cl-card-ver">v0.5.9 <span class="cl-badge">준비 중</span></div>
+        <div class="cl-card-date">2026-12-19</div>
+        <ul class="cl-items">
+          <li><span class="cl-tag fix">fix</span><b>자동 연결은 공식 webclaw 확장에만</b> — 같은 PC의 서버가 연결 설정(비밀값 포함)을 내주는 <code>/api/webclaw/bootstrap</code>이 이제 아무 Chrome 확장이 아니라 공식 webclaw(ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>)에만 응답합니다. 다른 확장은 403이며 응답에 비밀값을 넣지 않습니다. 확장이 출처를 밝히는 POST 요청도 받습니다</li>
+          <li><span class="cl-tag feat">feat</span><b>개발용 확장 ID 추가</b> — 압축 해제로 올린 개발용 webclaw는 서버를 켤 때 <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;확장 ID&gt;</code>(쉼표로 여러 개)로 허용합니다. 기본값은 비어 있습니다</li>
+        </ul>
+      </div>
+
+      <div class="cl-card">
         <div class="cl-card-ver">v0.5.5 <span class="cl-badge">latest</span></div>
         <div class="cl-card-date">2026-11-02</div>
         <ul class="cl-items">

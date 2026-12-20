@@ -25,6 +25,7 @@ set -euo pipefail
 
 SITE="https://dureclaw.baryon.ai"
 GITHUB_RELEASE="https://github.com/DureClaw/homepage/releases/latest/download"
+LATEST_RELEASE_URL="https://github.com/DureClaw/homepage/releases/latest"
 OAH_BASE="https://open-agent-harness.baryon.ai"   # legacy fallback
 DOCKER_IMAGE="ghcr.io/dureclaw/dureclaw:latest"
 PORT="${PORT:-4000}"
@@ -427,13 +428,19 @@ if [[ -n "$AVAILABLE_URL" ]]; then
   if [[ ! -x "$EXE" ]]; then
     _download_binary "$AVAILABLE_URL"
   else
-    REMOTE_SIZE=$(curl -sfI --max-time 5 -L "$AVAILABLE_URL" | grep -i content-length | tail -1 | awk '{print $2}' | tr -d '\r' || echo "")
-    LOCAL_SIZE=$(du -sk "$INSTALL_DIR" 2>/dev/null | awk '{print $1 * 1024}' || echo "0")
-    if [[ -n "$REMOTE_SIZE" && "$REMOTE_SIZE" -gt "$((LOCAL_SIZE + 2000000))" ]]; then
-      echo "→ 새 버전 업데이트 중..."
+    # 버전으로 비교한다 (예전 크기 비교는 압축 tarball 과 풀린 폴더를 견줘 업데이트가 일어나지 않았다)
+    #   설치본: releases/start_erl.data 의 두 번째 값 (예 "15.2.7 0.5.9")
+    #   최신본: releases/latest 가 넘겨주는 태그 (다운로드 주소와 같은 릴리스)
+    LOCAL_VER=$(awk '{print $2}' "$INSTALL_DIR/releases/start_erl.data" 2>/dev/null || true)
+    REMOTE_VER=$(curl -fsI --max-time 8 "$LATEST_RELEASE_URL" 2>/dev/null \
+      | sed -nE 's#^[Ll]ocation: .*/tag/v?([^[:space:]]+).*#\1#p' | tr -d '\r' | head -1 || true)
+    if [[ -n "$LOCAL_VER" && -n "$REMOTE_VER" && "$LOCAL_VER" != "$REMOTE_VER" ]]; then
+      echo "→ 새 버전 업데이트 중... ($LOCAL_VER → $REMOTE_VER)"
+      # 켜져 있는 서버는 먼저 끈다 (같은 포트로 다시 켜야 하므로)
+      if "$EXE" pid &>/dev/null; then "$EXE" stop &>/dev/null || true; sleep 2; fi
       _download_binary "$AVAILABLE_URL"
     else
-      echo "✅ 최신 버전 ($EXE)"
+      echo "✅ 최신 버전 ${LOCAL_VER:+v$LOCAL_VER }($EXE)"
     fi
   fi
 

@@ -136,6 +136,15 @@
       </div>
 
       <div class="cl-card">
+        <div class="cl-card-ver">v0.5.9 <span class="cl-badge">upcoming</span></div>
+        <div class="cl-card-date">2026-12-19</div>
+        <ul class="cl-items">
+          <li><span class="cl-tag fix">fix</span><b>Automatic setup only for the official webclaw extension</b> — <code>/api/webclaw/bootstrap</code>, which hands the connection settings (including the secret) to a browser on the same PC, now answers only the official webclaw (ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>) instead of any Chrome extension. Other extensions get 403 and the response never contains the secret. POST requests, which carry the extension origin, are accepted too</li>
+          <li><span class="cl-tag feat">feat</span><b>Extra extension IDs for development</b> — To allow an unpacked development build of webclaw, start the server with <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;extension ID&gt;</code> (comma-separated). Empty by default</li>
+        </ul>
+      </div>
+
+      <div class="cl-card">
         <div class="cl-card-ver">v0.5.5 <span class="cl-badge">latest</span></div>
         <div class="cl-card-date">2026-11-02</div>
         <ul class="cl-items">
