@@ -137,6 +137,16 @@
       </div>
 
       <div class="cl-card">
+        <div class="cl-card-ver">Mac 노드 앱 v0.5.10</div>
+        <div class="cl-card-date">2026-12-21</div>
+        <ul class="cl-items">
+          <li><span class="cl-tag feat">feat</span><b>DureClaw Agent for Mac</b> — 이 맥을 운영 중인 서버에 작업 노드로 붙이는 메뉴 막대 앱(<code>DureClaw-Agent-mac-arm64-0.5.10.dmg</code>, Apple Silicon). 서버 주소 설정·연결 상태·다시 연결·등록 다시 요청·로그인 시 자동 시작. 공증되지 않은 앱이라 처음 한 번은 우클릭 → 열기. <a href="/mac-agent/">설치 안내</a></li>
+          <li><span class="cl-tag fix">fix</span><b>초록은 진짜로 연결됐을 때만</b> — 메뉴 막대 초록은 에이전트의 WebSocket이 작업 채널에 붙어 있고 서버 응답이 45초 안에 왔을 때만 켜집니다. WebSocket이 끊긴 채 HTTP 폴링만 살아 있어도 초록으로 보이던 문제를 막았습니다</li>
+          <li><span class="cl-tag fix">fix</span><b>노드 재연결</b> — 반쯤 끊긴 연결에서 노드가 다시 붙지 않던 문제를 고쳤습니다(접속 15초 시간 초과, 35초 무응답이면 소켓을 버리고 바로 재연결)</li>
+        </ul>
+      </div>
+
+      <div class="cl-card">
         <div class="cl-card-ver">v0.5.9 <span class="cl-badge">latest</span></div>
         <div class="cl-card-date">2026-12-20</div>
         <ul class="cl-items">

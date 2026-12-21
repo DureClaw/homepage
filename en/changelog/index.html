@@ -136,6 +136,16 @@
       </div>
 
       <div class="cl-card">
+        <div class="cl-card-ver">Mac node app v0.5.10</div>
+        <div class="cl-card-date">2026-12-21</div>
+        <ul class="cl-items">
+          <li><span class="cl-tag feat">feat</span><b>DureClaw Agent for Mac</b> — a menu bar app that joins this Mac to your server as a worker node (<code>DureClaw-Agent-mac-arm64-0.5.10.dmg</code>, Apple Silicon): server address, connection status, reconnect, request enrollment again, start at login. Not notarized, so right-click → Open the first time. <a href="/en/mac-agent/">Install guide</a></li>
+          <li><span class="cl-tag fix">fix</span><b>Green only when really connected</b> — the menu bar dot is green only while the agent's WebSocket is joined to the work channel and a server reply arrived within 45 s, so HTTP polling alone can no longer look connected</li>
+          <li><span class="cl-tag fix">fix</span><b>Node reconnect</b> — a node no longer stays off the bus after a half-dead connection (15 s connect timeout; after 35 s without a reply the socket is dropped and reconnected at once)</li>
+        </ul>
+      </div>
+
+      <div class="cl-card">
         <div class="cl-card-ver">v0.5.9 <span class="cl-badge">latest</span></div>
         <div class="cl-card-date">2026-12-20</div>
         <ul class="cl-items">

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PBVB7JSPRF"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PBVB7JSPRF');
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://dureclaw.baryon.ai/en/mac-agent/"/>
+<link rel="alternate" hreflang="ko" href="https://dureclaw.baryon.ai/mac-agent/"/>
+<link rel="alternate" hreflang="en" href="https://dureclaw.baryon.ai/en/mac-agent/"/>
+<link rel="alternate" hreflang="x-default" href="https://dureclaw.baryon.ai/mac-agent/"/>
+<title>DureClaw Agent for Mac — install the macOS node agent</title>
+<meta name="description" content="A menu bar app that joins this Mac to a DureClaw server (bus) as a worker node. Install the dmg, right-click → Open the first time, enter the server address." />
+<link rel="icon" href="/favicon.ico" />
+<style>
+  :root { --bg:#ffffff; --card:#f8fafc; --line:#e2e8f0; --text:#1e293b; --text2:#475569; --link:#0284c7; --accent:#0ea5e9; --warn:#b45309; --warnbg:#fffbeb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f172a; --card:#111c33; --line:#1e293b; --text:#e2e8f0; --text2:#94a3b8; --link:#38bdf8; --accent:#38bdf8; --warn:#fbbf24; --warnbg:#2a2110; } }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; margin:0; line-height:1.7; }
+  main { max-width:760px; margin:0 auto; padding:40px 18px 64px; }
+  h1 { font-size:26px; margin:0 0 6px; } h2 { font-size:18px; margin:32px 0 10px; }
+  p, li { color:var(--text2); font-size:15px; } a { color:var(--link); }
+  .lead { font-size:16px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:12px 20px; border-radius:10px; margin:14px 0 6px; }
+  .btn small { opacity:.85; font-weight:500; margin-left:6px; }
+  .meta { font-size:12px; color:var(--text2); word-break:break-all; }
+  .warn { background:var(--warnbg); border:1px solid var(--line); border-left:4px solid var(--warn); padding:12px 14px; border-radius:8px; }
+  .warn strong { color:var(--warn); }
+  ol li { margin:6px 0; } code { background:var(--card); border:1px solid var(--line); border-radius:5px; padding:1px 6px; font-size:13px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td,th { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; } th { background:var(--card); }
+  .dot { color:#22c55e; } .dot.o { color:#f59e0b; } .dot.r { color:#ef4444; }
+</style>
+</head>
+<body>
+<main>
+  <p class="meta"><a href="/en/">DureClaw home</a> · <a href="/mac-agent/">한국어</a></p>
+  <h1>DureClaw Agent for Mac</h1>
+  <p class="lead">A menu bar app that joins this Mac to a DureClaw server (bus) you already run, as a <strong>worker node</strong>. No terminal needed. It does on macOS what the Windows node installer (<code>DureClaw-Agent-Setup</code>) does.</p>
+  <a class="btn" href="https://github.com/DureClaw/homepage/releases/download/mac-agent-v0.5.10/DureClaw-Agent-mac-arm64-0.5.10.dmg" download>Download the Mac node app <small>v0.5.10 · Apple Silicon</small></a>
+  <p class="meta">File: DureClaw-Agent-mac-arm64-0.5.10.dmg · <a href="https://github.com/DureClaw/homepage/releases/tag/mac-agent-v0.5.10">release notes · sha256</a> · macOS 13+, Apple Silicon (M1–M4)</p>
+  <p class="meta">To run the server on this Mac, get the <a href="/en/mac/">Mac server app</a> instead.</p>
+
+  <h2 id="install">Install</h2>
+  <ol>
+    <li>Open <strong>DureClaw-Agent-mac-arm64-0.5.10.dmg</strong> and drag <strong>DureClaw Agent</strong> to <strong>Applications</strong>.</li>
+    <li id="first-open"><strong>Open it with a right-click the first time.</strong> In Finder → Applications, <strong>right-click (or Control-click) DureClaw Agent → Open</strong>, then <strong>Open</strong> again in the warning.</li>
+    <li>Enter the server address and click <strong>Save and connect</strong>, e.g. <code>ws://100.64.0.1:4000</code>.<br/>Get it from <strong>“Copy node connection address”</strong> in the server app menu. The role is usually <code>builder</code>.</li>
+    <li>A green <strong><span class="dot">●</span> DC</strong> in the menu bar means connected. <strong>Start at login</strong> is turned on when you first save.</li>
+  </ol>
+  <p style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end">
+    <img src="/images/mac-agent-first-run.png" width="374" height="330" alt="First launch: the server address window (Korean UI)" style="max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)"/>
+    <img src="/images/mac-agent-menubar.png" width="200" height="40" alt="Menu bar: green ● DC = connected" style="border-radius:6px;border:1px solid var(--line)"/>
+  </p>
+  <div class="warn"><strong>If macOS says the developer cannot be verified</strong><br/>
+  The app is not signed or notarized by Apple, so a double-click is blocked. Use <strong>right-click → Open</strong> as in step 2, or if it was already blocked,
+  open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>“Open Anyway”</strong> near the bottom. After the first open it starts normally.</div>
+
+  <h2 id="status">Menu bar status</h2>
+  <table>
+    <tr><th>Dot</th><th>Meaning</th></tr>
+    <tr><td><span class="dot">●</span> green</td><td>Connected. Green only while the agent's WebSocket is joined to the server's work channel and a server reply (heartbeat every 15 s) arrived within 45 s.</td></tr>
+    <tr><td><span class="dot o">●</span> orange</td><td>Connecting, reconnecting, no reply, or waiting for approval. A dropped connection reconnects by itself (at most every 30 s).</td></tr>
+    <tr><td><span class="dot r">●</span> red</td><td>Agent stopped, no server address, or the address is not a DureClaw server.</td></tr>
+  </table>
+
+  <h2 id="menu">Menu</h2>
+  <ul>
+    <li><strong>Reconnect</strong> — restarts the agent.</li>
+    <li><strong>Request enrollment again</strong> — deletes this Mac's node token and enrolls again (after a server reset). Approved automatically inside the private network, otherwise by the operator.</li>
+    <li><strong>Server address…</strong> — change the address and role; it checks the server is reachable before saving.</li>
+    <li><strong>Open dashboard · Show log · Start at login · Quit (disconnect)</strong></li>
+  </ul>
+  <p class="meta">The app's menu is in Korean in this version.</p>
+
+  <h2 id="files">Files</h2>
+  <ul>
+    <li>Settings: <code>~/.dureclaw/agent/config.json</code> · connection state: <code>~/.dureclaw/agent/status.json</code></li>
+    <li>Log: <code>~/Library/Logs/DureClaw/agent.log</code> · node token: <code>~/.dureclaw/token</code></li>
+    <li>Uninstall: Quit from the menu, move DureClaw Agent to the Trash, delete the folders above and <code>~/Library/LaunchAgents/ai.baryon.dureclaw.agent.plist</code>.</li>
+  </ul>
+  <p class="meta">With a terminal, macOS and Linux can also use the one-liner: <code>PHOENIX=ws://SERVER_IP:4000 bash &lt;(curl -fsSL https://dureclaw.baryon.ai/agent)</code></p>
+</main>
+<script src="/assets/i18n.js"></script>
+</body>
+</html>
