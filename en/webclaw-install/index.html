@@ -203,15 +203,15 @@ sequenceDiagram
   </ol>
 
   <h2 id="connect">2. Connect to the bus</h2>
-  <div class="note"><p>Since 2026-12-20 the public server download is <b>0.5.9</b>, but automatic setup also needs webclaw 0.11.9 (requests with POST), which is not in the Chrome Web Store yet: until then enter the values yourself as below (or use step 2 of the one-shot command).</p></div>
+  <div class="note"><p>Automatic setup works with <b>server 0.5.9+ and webclaw 0.11.9+</b> (in the Chrome Web Store since 2026-12-27). With an older webclaw, update it in <code>chrome://extensions</code> or enter the values yourself as below (or use step 2 of the one-shot command).</p></div>
   <p>Start the server first. With DureClaw <b>0.5.9 or later</b> on the same computer (and the next webclaw, see below), webclaw picks up its settings from <code>http://127.0.0.1:4000</code> by itself within a few seconds (retrying every 30 seconds). When connected, the top right of the side panel reads <code>버스 연결 · webclaw@…</code> ("connected to the bus").</p>
-  <p>Note: webclaw 0.11.8 and earlier request the settings with GET, and Chrome does not attach an Origin to an extension's GET request, so the server cannot tell it is the official extension and refuses (on 0.5.8 and 0.5.9). Automatic setup works from <b>server 0.5.9 + the next webclaw that requests with POST</b>; until then fill in the values by hand. Only the official webclaw (ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>) gets the settings. For an unpacked development build, start the server with <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;extension ID&gt;</code> (comma-separated for several) to allow that ID too (server 0.5.9+).</p>
+  <p>Note: webclaw 0.11.8 and earlier request the settings with GET, and Chrome does not attach an Origin to an extension's GET request, so the server cannot tell it is the official extension and refuses (on 0.5.8 and 0.5.9). webclaw 0.11.9 requests with POST, so automatic setup works with <b>server 0.5.9+ and webclaw 0.11.9+</b>; with an older webclaw fill in the values by hand. Only the official webclaw (ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>) gets the settings. For an unpacked development build, start the server with <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;extension ID&gt;</code> (comma-separated for several) to allow that ID too (server 0.5.9+).</p>
 
   <h3 id="setup-needed">If it says "Setup needed"</h3>
   <p>The bus address, Secret or Work Key is missing.</p>
   <ul>
-    <li><b>webclaw 0.11.8 and later</b> (in Chrome Web Store review): the side panel shows <b>[Connection settings]</b>, <b>[Install guide]</b> and <b>[Try again]</b> buttons, plus a ⚙ button at the top right. Press [Try again] after starting the server, or [Connection settings] to enter the values yourself.</li>
-    <li><b>webclaw 0.11.7 and earlier</b> (current store version): there are no buttons. The panel says <code>설정 없음 — …</code>. Open the connection settings by pasting this into the address bar:
+    <li><b>webclaw 0.11.8 and later</b> (the store version is 0.11.9): the side panel shows <b>[Connection settings]</b>, <b>[Install guide]</b> and <b>[Try again]</b> buttons, plus a ⚙ button at the top right. Press [Try again] after starting the server, or [Connection settings] to enter the values yourself.</li>
+    <li><b>webclaw 0.11.7 and earlier</b> (older versions): there are no buttons. The panel says <code>설정 없음 — …</code>. Open the connection settings by pasting this into the address bar:
 <pre><code>chrome-extension://ggeofmlklimhenfpclbcffhplehcgkak/popup.html</code></pre></li>
   </ul>
   <p>In the connection settings, fill in three fields from the computer running the server, then press <b>Connect to fleet</b>:</p>
