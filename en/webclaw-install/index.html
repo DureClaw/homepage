@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Usage limit hit? Your work keeps going. — webclaw install guide | DureClaw</title>
-<meta name="description" content="Usage limit hit? Your work keeps going. Keep your work going with any LLM provider. Install the webclaw Chrome extension, connect it to your DureClaw server (bus) and run a first task. Includes what to do when the side panel says Setup needed."/>
+<title>Usage limit hit? Your work keeps going. — DureClaw – 웹 자동화 install guide | DureClaw</title>
+<meta name="description" content="Usage limit hit? Your work keeps going. Keep your work going with any LLM provider. Install the DureClaw – 웹 자동화 Chrome extension, connect it to your DureClaw server (bus) and run a first task. Includes what to do when the side panel says Setup needed."/>
 <link rel="canonical" href="https://dureclaw.baryon.ai/en/webclaw-install/"/>
 <link rel="alternate" hreflang="ko" href="https://dureclaw.baryon.ai/webclaw-install/"/>
 <link rel="alternate" hreflang="en" href="https://dureclaw.baryon.ai/en/webclaw-install/"/>
@@ -81,7 +81,7 @@
       <a href="/en/" class="nav-logo">Dure<span>Claw</span></a>
       <div class="nav-links">
         <a href="/en/start/">Get Started</a>
-        <a href="/en/webclaw-web-automation/">webclaw + MCP</a>
+        <a href="/en/webclaw-web-automation/">Web automation + MCP</a>
         <a href="/en/use-cases/">Use Cases</a>
         <a href="/en/how/">How It Works</a>
         <a href="/en/developers/">Developers</a>
@@ -94,8 +94,8 @@
 
 <header class="page-hero">
   <div class="container">
-    <a href="/en/webclaw-web-automation/" class="crumb">← webclaw + MCP</a>
-    <p class="eyebrow" style="display:flex;margin:14px 0 4px">webclaw install guide</p>
+    <a href="/en/webclaw-web-automation/" class="crumb">← Web automation + MCP</a>
+    <p class="eyebrow" style="display:flex;margin:14px 0 4px">DureClaw – 웹 자동화 install guide</p>
     <div class="rot">
       <div class="rot-view"><div class="rot-track">
         <h1 class="rot-item">Usage limit hit? Your work keeps going.</h1>
@@ -107,14 +107,14 @@
       <div class="rot-dots" aria-hidden="true"></div>
     </div>
     <p class="hero-sub">Keep your work going with any LLM provider</p>
-    <p>Claude Code, Codex, Gemini, opencode or a local model through Ollama: whichever one you use today, webclaw is what drives your browser. When one provider hits its limit, bring in another agent. Your logged-in Chrome and your open tabs are still there, so the new agent carries on in the same tabs.</p>
+    <p>Claude Code, Codex, Gemini, opencode or a local model through Ollama: whichever one you use today, the DureClaw extension is what drives your browser. When one provider hits its limit, bring in another agent. Your logged-in Chrome and your open tabs are still there, so the new agent carries on in the same tabs.</p>
     <ul class="hero-points">
       <li>It works inside the Chrome you're already logged into. Your cookies stay put, and there's no cloud browser.</li>
       <li>Payments, sending messages and logins are hard to undo, so those steps wait for you to say yes.</li>
     </ul>
     <p>Install it from the Chrome Web Store and hand it your first task.</p>
     <div class="hero-cta"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install" target="_blank" rel="noopener">Install from the Chrome Web Store</a><a class="btn btn-ghost" href="#flow">See how it carries on</a></div>
-    <p>An MCP-compatible agent can ask webclaw to read a page, click, type, fill a form, download a file or take a screenshot. It only receives work through a <b>DureClaw server (the bus)</b> on the same computer or your private network.</p>
+    <p>An MCP-compatible agent can ask <b>DureClaw – 웹 자동화</b> (DureClaw Web Automation, "the DureClaw extension" below) to read a page, click, type, fill a form, download a file or take a screenshot. It only receives work through a <b>DureClaw server (the bus)</b> on the same computer or your private network.</p>
     <p class="meta">As of 2026-12-19 · <a href="/webclaw-install/">한국어 (full guide)</a></p>
   </div>
 </header>
@@ -132,17 +132,17 @@ flowchart TB
   A4["opencode"] --> M
   A5["Ollama local model"] --> M
   M(["MCP · DureClaw worker"]) --> B[("DureClaw server (bus)")]
-  B --> C["webclaw extension"]
+  B --> C["DureClaw extension"]
   C --> D["Your logged-in Chrome tabs"]
       </pre>
-      <figcaption>Claude Code and Codex connect over MCP; Gemini, opencode and Ollama join the same bus as DureClaw workers. The browser work itself always happens in your Chrome, through webclaw.</figcaption>
+      <figcaption>Claude Code and Codex connect over MCP; Gemini, opencode and Ollama join the same bus as DureClaw workers. The browser work itself always happens in your Chrome, through the DureClaw extension.</figcaption>
     </figure>
     <figure>
       <pre class="mermaid">
 sequenceDiagram
   actor U as You
   participant A as Agent A (e.g. Claude Code)
-  participant W as webclaw · your logged-in tabs
+  participant W as DureClaw extension · your logged-in tabs
   participant B as Agent B (e.g. Codex)
   U->>A: Hand over a task
   A->>W: Read · click · type
@@ -163,25 +163,25 @@ sequenceDiagram
     </div>
     <div class="panel" id="os-prompt" role="tabpanel">
       <p>Paste this into an AI agent that can use a terminal, such as Claude Code or Codex. The agent installs the server, checks it is running, opens the store page and checks the connection. <b>You press [Add to Chrome] and fill in the connection values yourself</b>: Chrome only lets a person install extensions from the store.</p>
-      <div class="codebox"><pre><code>Help me install the DureClaw server and webclaw (Chrome extension) on this computer and connect them. Follow these steps, and never print the server secret (contents of server.secret) on screen or in chat.
+      <div class="codebox"><pre><code>Help me install the DureClaw server and "DureClaw – 웹 자동화" (Chrome extension) on this computer and connect them. Follow these steps, and never print the server secret (contents of server.secret) on screen or in chat.
 
 1. Run `curl -s -m 3 http://127.0.0.1:4000/api/health`. If it starts with {&quot;ok&quot;:true the server is already running: skip to step 3.
 2. Otherwise install it and start it in the background: `DAEMON=1 bash &lt;(curl -fsSL https://dureclaw.baryon.ai/server) --no-vpn` (installs to ~/.oah-server; Apple Silicon Mac and Linux only). Then check health again and tell me the version.
-3. Open the webclaw page on the Chrome Web Store (open on macOS, xdg-open on Linux): https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install
-4. Tell me to press [Add to Chrome] → [Add extension], pin webclaw from the puzzle-piece menu and click its icon to open the side panel. You cannot press the install button for me, so wait until I say I am done.
+3. Open the DureClaw – 웹 자동화 page on the Chrome Web Store (open on macOS, xdg-open on Linux): https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install
+4. Tell me to press [Add to Chrome] → [Add extension], pin DureClaw – 웹 자동화 from the puzzle-piece menu and click its icon to open the side panel. You cannot press the install button for me, so wait until I say I am done.
 5. Check the connection: `curl -s -H &quot;Authorization: Bearer $(cat ~/.oah-server/data/server.secret)&quot; http://127.0.0.1:4000/api/presence`. If a name starting with &quot;webclaw@&quot; is there, go to step 6.
    If not, prepare the connection values:
    - Bus: 127.0.0.1:4000
    - Work Key: work_key from GET http://127.0.0.1:4000/api/work-keys/latest with the same auth header. If it returns 404, create one with POST http://127.0.0.1:4000/api/work-keys (body {}).
    - Token: the contents of ~/.oah-server/data/server.secret. Do not print it. On macOS copy it with `pbcopy &lt; ~/.oah-server/data/server.secret`; on Linux just tell me the file path. If the file does not exist, ask me how I started the server.
-   Then tell me to open the connection settings: in webclaw 0.11.8+ the [Connection settings] button in the side panel; in 0.11.7 and earlier paste chrome-extension://ggeofmlklimhenfpclbcffhplehcgkak/popup.html into the address bar. Fill in Bus, Token and Work Key and press [Connect to fleet]. When I say I am done, check presence again.
+   Then tell me to open the connection settings: in extension 0.11.8+ the [Connection settings] button in the side panel; in 0.11.7 and earlier paste chrome-extension://ggeofmlklimhenfpclbcffhplehcgkak/popup.html into the address bar. Fill in Bus, Token and Work Key and press [Connect to fleet]. When I say I am done, check presence again.
 6. Tell me the webclaw node name shown in presence and the server version, then stop.</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
     </div>
     <div class="panel" id="os-cli" role="tabpanel" hidden>
       <p class="label">1) Install and start the server, then open the store page (Apple Silicon Mac · Linux)</p>
       <div class="codebox"><pre><code>DAEMON=1 bash &lt;(curl -fsSL https://dureclaw.baryon.ai/server) --no-vpn &amp;&amp; U=&quot;https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install&quot;; (open &quot;$U&quot; 2&gt;/dev/null || xdg-open &quot;$U&quot; 2&gt;/dev/null || echo &quot;Open in Chrome: $U&quot;)</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
-      <p>Downloads the DureClaw server to <code>~/.oah-server</code>, starts it <b>in the background</b> (port 4000, private-network setup skipped) and opens the webclaw page on the Chrome Web Store. After a reboot, run it again to start the server. Skip this line if your server is already running.</p>
-      <p><b>You must press [Add to Chrome] yourself.</b> Then pin webclaw from the puzzle-piece menu and click its icon to open the side panel.</p>
+      <p>Downloads the DureClaw server to <code>~/.oah-server</code>, starts it <b>in the background</b> (port 4000, private-network setup skipped) and opens the DureClaw – 웹 자동화 page on the Chrome Web Store. After a reboot, run it again to start the server. Skip this line if your server is already running.</p>
+      <p><b>You must press [Add to Chrome] yourself.</b> Then pin DureClaw – 웹 자동화 from the puzzle-piece menu and click its icon to open the side panel.</p>
       <p class="label">2) Get the connection values</p>
       <div class="codebox"><pre><code>S=~/.oah-server/data/server.secret; A=&quot;Authorization: Bearer $(cat $S)&quot;; W=$(curl -sf -H &quot;$A&quot; http://127.0.0.1:4000/api/work-keys/latest || curl -s -X POST -H &quot;$A&quot; -H &#x27;content-type: application/json&#x27; -d &#x27;{}&#x27; http://127.0.0.1:4000/api/work-keys); echo &quot;Bus: 127.0.0.1:4000&quot;; echo &quot;Work Key: $(echo &quot;$W&quot; | sed -E &#x27;s/.*&quot;work_key&quot;:&quot;([^&quot;]+)&quot;.*/\1/&#x27;)&quot;; (pbcopy &lt; $S 2&gt;/dev/null &amp;&amp; echo &quot;Token: copied to clipboard&quot;) || echo &quot;Token: $S (file contents)&quot;</code></pre><button type="button" class="copy" data-done="Copied">Copy</button></div>
       <p>Shows the Bus and Work Key (creating a Work Key if there is none) and copies the server secret (Token) to the Mac clipboard without printing it. Enter them in the <a href="#setup-needed">connection settings</a> and press <b>Connect to fleet</b>.</p>
@@ -198,20 +198,20 @@ sequenceDiagram
   <ol>
     <li>Check Chrome is version <b>116 or later</b> (<code>chrome://version</code>).</li>
     <li>Install the DureClaw Server on the same computer: <a href="/en/mac/">Mac app</a>, or in a terminal (Mac/Linux) <code>bash &lt;(curl -fsSL https://dureclaw.baryon.ai/server)</code>. Other platforms: <a href="/en/start/">setup guide</a>.</li>
-    <li>Add <a href="https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install" target="_blank" rel="noopener">webclaw — DureClaw browser node</a> from the Chrome Web Store.</li>
-    <li>Pin it from the puzzle-piece menu, then click the webclaw icon to open the side panel.</li>
+    <li>Add <a href="https://chromewebstore.google.com/detail/ggeofmlklimhenfpclbcffhplehcgkak?utm_source=dureclaw_site&amp;utm_medium=install_guide&amp;utm_campaign=webclaw_install" target="_blank" rel="noopener">DureClaw – 웹 자동화 (DureClaw Web Automation)</a> from the Chrome Web Store. Up to 0.11.9 it was called "webclaw — DureClaw browser node"; it is the same extension.</li>
+    <li>Pin it from the puzzle-piece menu, then click the DureClaw icon to open the side panel.</li>
   </ol>
 
   <h2 id="connect">2. Connect to the bus</h2>
-  <div class="note"><p>Automatic setup works with <b>server 0.5.9+ and webclaw 0.11.9+</b> (in the Chrome Web Store since 2026-12-27). With an older webclaw, update it in <code>chrome://extensions</code> or enter the values yourself as below (or use step 2 of the one-shot command).</p></div>
-  <p>Start the server first. With DureClaw <b>0.5.9 or later</b> on the same computer (and the next webclaw, see below), webclaw picks up its settings from <code>http://127.0.0.1:4000</code> by itself within a few seconds (retrying every 30 seconds). When connected, the top right of the side panel reads <code>버스 연결 · webclaw@…</code> ("connected to the bus").</p>
-  <p>Note: webclaw 0.11.8 and earlier request the settings with GET, and Chrome does not attach an Origin to an extension's GET request, so the server cannot tell it is the official extension and refuses (on 0.5.8 and 0.5.9). webclaw 0.11.9 requests with POST, so automatic setup works with <b>server 0.5.9+ and webclaw 0.11.9+</b>; with an older webclaw fill in the values by hand. Only the official webclaw (ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>) gets the settings. For an unpacked development build, start the server with <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;extension ID&gt;</code> (comma-separated for several) to allow that ID too (server 0.5.9+).</p>
+  <div class="note"><p>Automatic setup works with <b>server 0.5.9+ and extension 0.11.9+</b> (in the Chrome Web Store since 2026-12-27). With an older extension, update it in <code>chrome://extensions</code> or enter the values yourself as below (or use step 2 of the one-shot command).</p></div>
+  <p>Start the server first. With DureClaw <b>0.5.9 or later</b> on the same computer (and extension 0.11.9 or later, see below), the extension picks up its settings from <code>http://127.0.0.1:4000</code> by itself within a few seconds (retrying every 30 seconds). When connected, the top right of the side panel reads <code>버스 연결 · webclaw@…</code> ("connected to the bus").</p>
+  <p>Note: extension versions 0.11.8 and earlier request the settings with GET, and Chrome does not attach an Origin to an extension's GET request, so the server cannot tell it is the official extension and refuses (on 0.5.8 and 0.5.9). Version 0.11.9 requests with POST, so automatic setup works with <b>server 0.5.9+ and extension 0.11.9+</b>; with an older extension fill in the values by hand. Only the official extension (ID <code>ggeofmlklimhenfpclbcffhplehcgkak</code>) gets the settings. For an unpacked development build, start the server with <code>DURECLAW_WEBCLAW_EXTENSION_IDS=&lt;extension ID&gt;</code> (comma-separated for several) to allow that ID too (server 0.5.9+).</p>
 
   <h3 id="setup-needed">If it says "Setup needed"</h3>
   <p>The bus address, Secret or Work Key is missing.</p>
   <ul>
-    <li><b>webclaw 0.11.8 and later</b> (the store version is 0.11.9): the side panel shows <b>[Connection settings]</b>, <b>[Install guide]</b> and <b>[Try again]</b> buttons, plus a ⚙ button at the top right. Press [Try again] after starting the server, or [Connection settings] to enter the values yourself.</li>
-    <li><b>webclaw 0.11.7 and earlier</b> (older versions): there are no buttons. The panel says <code>설정 없음 — …</code>. Open the connection settings by pasting this into the address bar:
+    <li><b>Extension 0.11.8 and later</b> (the store version is 0.11.10): the side panel shows <b>[Connection settings]</b>, <b>[Install guide]</b> and <b>[Try again]</b> buttons, plus a ⚙ button at the top right. Press [Try again] after starting the server, or [Connection settings] to enter the values yourself.</li>
+    <li><b>Extension 0.11.7 and earlier</b> (older versions): there are no buttons. The panel says <code>설정 없음 — …</code>. Open the connection settings by pasting this into the address bar:
 <pre><code>chrome-extension://ggeofmlklimhenfpclbcffhplehcgkak/popup.html</code></pre></li>
   </ul>
   <p>In the connection settings, fill in three fields from the computer running the server, then press <b>Connect to fleet</b>:</p>
@@ -235,7 +235,7 @@ sequenceDiagram
 
   <h2>More</h2>
   <ul>
-    <li><a href="/en/webclaw-web-automation/">webclaw + MCP</a> · <a href="/en/start/">Setup for every platform</a> · <a href="/en/webclaw-privacy/">Privacy policy</a></li>
+    <li><a href="/en/webclaw-web-automation/">Web automation + MCP</a> · <a href="/en/start/">Setup for every platform</a> · <a href="/en/webclaw-privacy/">Privacy policy</a></li>
     <li>Support: <a href="mailto:hello@baryon.ai">hello@baryon.ai</a></li>
   </ul>
 </main>
